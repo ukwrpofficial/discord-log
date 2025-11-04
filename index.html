@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discord Punishment Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Loading overlay -->
+      <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loader">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="loading-text">Please wait…</div>
+        </div>
+      </div>
+      <!-- Login Section -->
+      <div id="loginSection" class="card">
+        <h2>Discord Punishment Tracker</h2>
+        <form id="loginForm" class="form">
+          <div class="form-group">
+            <input type="text" id="username" placeholder="Username" required />
+            <div class="error-message" id="usernameError"></div>
+          </div>
+          <div class="form-group">
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              required
+            />
+            <div class="error-message" id="passwordError"></div>
+          </div>
+          <button type="submit" class="btn">Login</button>
+        </form>
+        <button id="viewPunishmentsBtn" class="btn btn-secondary">
+          View Punishments
+        </button>
+      </div>
+
+      <!-- Punishments Section -->
+      <div id="punishmentsSection" class="card hidden">
+        <div class="header">
+          <div class="header-left">
+            <button id="backToLoginBtn" class="btn btn-secondary btn-back">
+              ← Back
+            </button>
+            <h2>Punishments</h2>
+          </div>
+          <div id="userControls" class="hidden">
+            <span id="welcomeMessage"></span>
+            <button id="addPunishmentBtn" class="btn">Add Punishment</button>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+          </div>
+        </div>
+        <div
+          class="card"
+          style="
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+          "
+        >
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search punishments..."
+            style="
+              flex: 1;
+              padding: 10px;
+              border-radius: 8px;
+              border: none;
+              background: var(--input-bg);
+              color: var(--text-color);
+            "
+          />
+          <button
+            id="clearSearchBtn"
+            class="btn btn-secondary"
+            style="padding: 8px 12px"
+          >
+            Clear
+          </button>
+        </div>
+        <div id="punishmentsList"></div>
+      </div>
+
+      <!-- Add Punishment Modal -->
+      <div id="punishmentModal" class="modal hidden">
+        <div class="modal-content card">
+          <h3>Add Punishment</h3>
+          <form id="punishmentForm" class="form">
+            <input
+              type="text"
+              id="targetUser"
+              placeholder="Username to punish"
+              required
+            />
+            <select id="punishmentType" required>
+              <option value="">Select Punishment Type</option>
+              <option value="Warning">Warning</option>
+              <option value="Mute">Mute</option>
+              <option value="Timeout">Timeout</option>
+              <option value="Ban">Ban</option>
+            </select>
+            <textarea
+              id="reason"
+              placeholder="Reason for punishment"
+              required
+            ></textarea>
+            <div class="button-group">
+              <button type="submit" class="btn">Create</button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="closeModal()"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Edit Punishment Modal -->
+      <div id="editModal" class="modal hidden">
+        <div class="modal-content card">
+          <h3>Edit Punishment</h3>
+          <form id="editForm" class="form">
+            <input type="hidden" id="editId" />
+            <input
+              type="text"
+              id="editTargetUser"
+              placeholder="Username to punish"
+              required
+            />
+            <select id="editPunishmentType" required>
+              <option value="Warning">Warning</option>
+              <option value="Mute">Mute</option>
+              <option value="Timeout">Timeout</option>
+              <option value="Ban">Ban</option>
+            </select>
+            <textarea
+              id="editReason"
+              placeholder="Reason for punishment"
+              required
+            ></textarea>
+            <div class="button-group">
+              <button type="submit" class="btn">Save Changes</button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="closeEditModal()"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Confirm (Delete) Modal -->
+      <div id="confirmModal" class="modal hidden">
+        <div class="modal-content card">
+          <div class="modal-header">
+            <h3>Confirm</h3>
+          </div>
+          <p class="confirm-message">
+            Are you sure you want to delete this punishment?
+          </p>
+          <div
+            class="button-group"
+            style="justify-content: flex-end; margin-top: 1rem"
+          >
+            <button type="button" class="btn btn-secondary confirm-no">
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn confirm-yes"
+              style="background: #ed4245"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
